@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reading Interface - Kahani Verse</title>
+    <meta
+      name="description"
+      content="Read chaptered fiction stories on Kahani Verse with a domain banner, reading progress bar, adjustable font sizes, colored paper themes, and chapter reactions."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("kahaniverse_theme_v1");
+          if (t === "dark") document.documentElement.setAttribute("data-theme", "dark");
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-wordmark">Kahani Verse</a>
+
+        <button
+          type="button"
+          id="mobile-menu-toggle"
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+        >
+          Menu
+        </button>
+
+        <nav id="primary-nav" class="primary-nav" aria-label="Main Navigation">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="categories.html" class="nav-link">Categories</a>
+          <a href="reader.html" class="nav-link active">Read Story</a>
+          <a href="about.html" class="nav-link">About &amp; XML</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            id="theme-toggle-btn"
+            class="btn btn-secondary btn-sm"
+            aria-pressed="false"
+          >
+            Dark Mode
+          </button>
+          <a href="submit.html" class="btn btn-primary btn-sm">Submit Story</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-header">
+        <div class="container">
+          <h1 class="page-title">Chapter Reading Interface</h1>
+          <p class="page-subtitle">
+            Switch stories, track chapter progress, customize colored reading paper themes, and
+            leave reader reactions.
+          </p>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="container">
+          <div class="reader-layout">
+            <aside class="reader-sidebar" aria-label="Story and Chapter Navigation">
+              <div class="form-field" style="margin-bottom: 20px;">
+                <label for="reader-story-select" class="form-label">Select Story</label>
+                <select id="reader-story-select" class="form-select"></select>
+              </div>
+
+              <h2 class="sidebar-heading">Chapters</h2>
+              <ul id="reader-chapter-list" class="chapter-list">
+                <!-- Populated dynamically by js/app.js -->
+              </ul>
+            </aside>
+
+            <div class="reader-main">
+              <div class="reader-controls">
+                <div class="control-group">
+                  <span class="control-label">Text Size</span>
+                  <button type="button" id="font-decrease-btn" class="btn btn-secondary btn-sm">
+                    A-
+                  </button>
+                  <button type="button" id="font-increase-btn" class="btn btn-secondary btn-sm">
+                    A+
+                  </button>
+                </div>
+
+                <div class="control-group">
+                  <span class="control-label">Paper Theme</span>
+                  <button type="button" class="btn btn-secondary btn-sm swatch-btn" data-reader-theme="light">
+                    <span class="swatch-dot swatch-dot--light" aria-hidden="true"></span>
+                    Light
+                  </button>
+                  <button type="button" class="btn btn-secondary btn-sm swatch-btn" data-reader-theme="sepia">
+                    <span class="swatch-dot swatch-dot--sepia" aria-hidden="true"></span>
+                    Sepia
+                  </button>
+                  <button type="button" class="btn btn-secondary btn-sm swatch-btn" data-reader-theme="mint">
+                    <span class="swatch-dot swatch-dot--mint" aria-hidden="true"></span>
+                    Mint
+                  </button>
+                  <button type="button" class="btn btn-secondary btn-sm swatch-btn" data-reader-theme="night">
+                    <span class="swatch-dot swatch-dot--night" aria-hidden="true"></span>
+                    Night
+                  </button>
+                </div>
+
+                <div class="control-group">
+                  <button
+                    type="button"
+                    id="bookmark-story-btn"
+                    class="btn btn-primary btn-sm"
+                    aria-pressed="false"
+                  >
+                    Save to Favorites
+                  </button>
+                </div>
+              </div>
+
+              <article id="reader-paper" class="reader-paper">
+                <div id="reader-domain-banner" class="reader-domain-banner"></div>
+
+                <div class="reader-progress-track" aria-hidden="true">
+                  <div id="reader-progress-fill" class="reader-progress-fill"></div>
+                </div>
+
+                <div class="reader-paper-inner">
+                  <h2 id="reader-story-title" class="reader-story-title">Loading story...</h2>
+                  <p id="reader-story-meta" class="reader-chapter-meta"></p>
+                  <hr class="reader-divider" />
+                  <h3 id="reader-chapter-heading" class="reader-chapter-heading"></h3>
+                  <div id="reader-prose" class="reader-prose"></div>
+
+                  <div class="reader-reactions" aria-label="Reader reactions">
+                    <span class="control-label">Reader Mood:</span>
+                    <button
+                      type="button"
+                      class="reaction-btn"
+                      data-reaction="inspiring"
+                      data-label="Inspiring"
+                    >
+                      Inspiring (0)
+                    </button>
+                    <button
+                      type="button"
+                      class="reaction-btn"
+                      data-reaction="suspenseful"
+                      data-label="Suspenseful"
+                    >
+                      Suspenseful (0)
+                    </button>
+                    <button
+                      type="button"
+                      class="reaction-btn"
+                      data-reaction="heartwarming"
+                      data-label="Heartwarming"
+                    >
+                      Heartwarming (0)
+                    </button>
+                  </div>
+
+                  <div class="reader-footer-nav">
+                    <button type="button" id="prev-chapter-btn" class="btn btn-secondary btn-sm">
+                      &larr; Previous Chapter
+                    </button>
+                    <span id="chapter-progress-label" class="control-label">Chapter 1</span>
+                    <button type="button" id="next-chapter-btn" class="btn btn-secondary btn-sm">
+                      Next Chapter &rarr;
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>Kahani Verse · Web Technology Lab (34261107) · Satwik Gupta (BTTC26O1119)</span>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="categories.html">Categories</a>
+          <a href="reader.html">Read Story</a>
+          <a href="submit.html">Submit Story</a>
+          <a href="about.html">About &amp; XML</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

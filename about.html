@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About &amp; XML Data - Kahani Verse</title>
+    <meta
+      name="description"
+      content="Project details for Satwik Gupta (BTTC26O1119) and interactive well-formed XML inspection for Kahani Verse."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("kahaniverse_theme_v1");
+          if (t === "dark") document.documentElement.setAttribute("data-theme", "dark");
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-wordmark">Kahani Verse</a>
+
+        <button
+          type="button"
+          id="mobile-menu-toggle"
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+        >
+          Menu
+        </button>
+
+        <nav id="primary-nav" class="primary-nav" aria-label="Main Navigation">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="categories.html" class="nav-link">Categories</a>
+          <a href="reader.html" class="nav-link">Read Story</a>
+          <a href="about.html" class="nav-link active">About &amp; XML</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            id="theme-toggle-btn"
+            class="btn btn-secondary btn-sm"
+            aria-pressed="false"
+          >
+            Dark Mode
+          </button>
+          <a href="submit.html" class="btn btn-primary btn-sm">Submit Story</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-header">
+        <div class="container">
+          <h1 class="page-title">About the Project &amp; XML Data</h1>
+          <p class="page-subtitle">
+            Web Technology Lab (34261107) project documentation and live well-formed XML validation
+            for Kahani Verse.
+          </p>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="container">
+          <div class="info-columns">
+            <article class="info-panel">
+              <h2 class="section-title" style="font-size: 1.35rem;">Student &amp; Allocation Details</h2>
+              <div class="table-wrap" style="margin-top: 16px;">
+                <table class="data-table">
+                  <tbody>
+                    <tr>
+                      <th scope="row">Student Name</th>
+                      <td>Satwik Gupta</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Enrolment No.</th>
+                      <td class="num-cell">BTTC26O1119</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Serial No. / Section</th>
+                      <td>S. No. 39 · B.Tech CSE Section B (I Year, I Sem)</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Institute</th>
+                      <td>Madhav Institute of Technology &amp; Science, Gwalior (M.P.)</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Subject Code</th>
+                      <td class="num-cell">Web Technology Lab (34261107)</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Allocated Topic</th>
+                      <td>Storytelling Platform Website (Kahani Verse)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="info-panel">
+              <h2 class="section-title" style="font-size: 1.35rem;">Lab Guidelines Implemented</h2>
+              <ul class="styled-list">
+                <li>Five interconnected HTML5 pages (Home, Categories, Read Story, Submit Story, About &amp; XML).</li>
+                <li>Semantic HTML5 elements including header, nav, main, section, article, aside, figure, and footer.</li>
+                <li>External CSS stylesheet using Flexbox, CSS Grid, Light/Dark mode variables, and responsive media queries.</li>
+                <li>JavaScript DOM manipulation for domain filtering, search, chapter switching, theme &amp; font controls, and story publishing.</li>
+                <li>Client-side form validation with clear inline error feedback on Submit Story.</li>
+                <li>Structured, well-formed XML library file parsed in-browser via DOMParser.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block section-block--tinted">
+        <div class="container">
+          <div class="section-heading-row">
+            <div>
+              <h2 class="section-title">Well-Formed XML Demonstration (data/stories.xml)</h2>
+              <p class="section-desc">
+                Our story catalog is stored in a well-formed XML document with nested &lt;story&gt;
+                and &lt;chapter&gt; nodes.
+              </p>
+            </div>
+            <button type="button" id="revalidate-xml-btn" class="btn btn-secondary btn-sm">
+              Re-validate XML
+            </button>
+          </div>
+
+          <div id="xml-validation-status" class="status-banner status-banner--success">
+            Checking XML document structure...
+          </div>
+
+          <h3 class="sidebar-heading" style="margin-top: 24px;">Parsed XML Nodes Summary</h3>
+          <div class="table-wrap" style="margin-bottom: 28px;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Story ID</th>
+                  <th scope="col">Title</th>
+                  <th scope="col">Author</th>
+                  <th scope="col">Domain</th>
+                  <th scope="col">Chapter Nodes</th>
+                </tr>
+              </thead>
+              <tbody id="xml-parsed-table-body">
+                <!-- Populated dynamically by js/app.js -->
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="sidebar-heading">Raw XML Source (public/data/stories.xml)</h3>
+          <pre class="xml-viewer-box"><code id="xml-source-display">Loading XML source...</code></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>Kahani Verse · Web Technology Lab (34261107) · Satwik Gupta (BTTC26O1119)</span>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="categories.html">Categories</a>
+          <a href="reader.html">Read Story</a>
+          <a href="submit.html">Submit Story</a>
+          <a href="about.html">About &amp; XML</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

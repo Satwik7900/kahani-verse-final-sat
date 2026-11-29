@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<library name="Kahani Verse Fiction Archive" semester="B.Tech CSE Sec B - Sem I" author="Satwik Gupta">
+  <story id="story-1">
+    <title>The Clockmaker of Gwalior Fort</title>
+    <author>Satwik Gupta</author>
+    <category>Mystery</category>
+    <readTime>5 min read</readTime>
+    <summary>A young student discovers an unfinished brass pocket watch inside an old stone alcove that ticks backward whenever rain falls over the fort walls.</summary>
+    <chapters>
+      <chapter number="1">
+        <heading>Chapter 1: The Brass Alcove</heading>
+        <content>Monsoon clouds hung low over the sandstone ramparts when Aarav noticed the loose stone near the eastern bastion. Behind it rested a velvet pouch, untouched for decades, holding a pocket watch with three silver hands. Unlike any ordinary timepiece, its shortest hand moved counter-clockwise every time thunder echoed across the valley.</content>
+      </chapter>
+      <chapter number="2">
+        <heading>Chapter 2: The Watchmaker's Ledger</heading>
+        <content>Inside the campus archive, Aarav traced the serial number engraved on the backplate to an artisan named Govind Rao, who had vanished in 1964 after promising to build a clock that measured memory instead of minutes. Marginal notes in pencil pointed toward the old stepwell at dusk.</content>
+      </chapter>
+      <chapter number="3">
+        <heading>Chapter 3: The Final Chime</heading>
+        <content>At sunset, as the watch hands aligned on twelve, the stepwell's bronze sundial caught the last beam of light and revealed a hidden compartment containing Govind's completed blueprints—left safely for someone curious enough to look beyond ordinary time.</content>
+      </chapter>
+    </chapters>
+  </story>
+
+  <story id="story-2">
+    <title>Signals from Orbit Seven</title>
+    <author>Ananya Sharma</author>
+    <category>Sci-Fi</category>
+    <readTime>4 min read</readTime>
+    <summary>A night-shift radio operator on a quiet research satellite decodes a repeating musical pattern coming from an abandoned lunar relay.</summary>
+    <chapters>
+      <chapter number="1">
+        <heading>Chapter 1: Static at Midnight</heading>
+        <content>Every evening at 00:14 UTC, the high-gain dish aboard Relay Station Seven hummed with a faint four-note melody. Most engineers dismissed it as solar interference, yet Mira noticed the intervals matched prime numbers.</content>
+      </chapter>
+      <chapter number="2">
+        <heading>Chapter 2: The Quiet Beacon</heading>
+        <content>Cross-referencing old launch manifests, Mira found that a retired 1998 student probe had entered a stable polar orbit around the Moon. Its solar cells were still waking once per lunar day to broadcast a celebratory greeting programmed by four college friends thirty years earlier.</content>
+      </chapter>
+    </chapters>
+  </story>
+
+  <story id="story-3">
+    <title>The Lantern Maker's Promise</title>
+    <author>Rohan Verma</author>
+    <category>Folklore</category>
+    <readTime>5 min read</readTime>
+    <summary>In a riverside village, an elderly paper-lantern craftswoman teaches her apprentice how every color of silk carries a different kind of courage.</summary>
+    <chapters>
+      <chapter number="1">
+        <heading>Chapter 1: Bamboo and Silk</heading>
+        <content>Before dawn, the courtyard smelled of boiled rice paste and split bamboo. Meera watched Grandmother bend thin strips into graceful hoops without snapping a single fiber, insisting that patience was the real frame of every lantern.</content>
+      </chapter>
+      <chapter number="2">
+        <heading>Chapter 2: The River Festival</heading>
+        <content>When sudden autumn winds threatened to cancel the evening launch, Meera remembered Grandmother's balanced double-ring design. Together, the villagers lit forty steady cobalt and white lanterns that glided safely across the dark water until morning.</content>
+      </chapter>
+    </chapters>
+  </story>
+
+  <story id="story-4">
+    <title>The Map of Whispering Pines</title>
+    <author>Kavya Nair</author>
+    <category>Fantasy</category>
+    <readTime>6 min read</readTime>
+    <summary>Two siblings follow an ink-drawn map whose ink pathways shift whenever the reader changes their mind about where they want to belong.</summary>
+    <chapters>
+      <chapter number="1">
+        <heading>Chapter 1: Moving Ink</heading>
+        <content>Inside the attic trunk, the parchment looked blank until Dev held a candle beside it. Fine blue lines spread outward like frost, sketching a forest trail that ended just beyond their garden gate.</content>
+      </chapter>
+      <chapter number="2">
+        <heading>Chapter 2: Crossing the Ridge</heading>
+        <content>As they walked beneath tall deodar trees, the drawn compass spun gently to match their footsteps. When Dev worried about getting lost, the ink turned misty; when his sister laughed, a bright bridge appeared on the page ahead of them.</content>
+      </chapter>
+      <chapter number="3">
+        <heading>Chapter 3: Homeward Compass</heading>
+        <content>At the forest clearing, they found a carved stone bench overlooking the entire town. Looking back at the parchment, the two paths had merged into a single steady circle leading straight back to their porch steps.</content>
+      </chapter>
+    </chapters>
+  </story>
+
+  <story id="story-5">
+    <title>Corner Table Near the Window</title>
+    <author>Satwik Gupta</author>
+    <category>Slice of Life</category>
+    <readTime>4 min read</readTime>
+    <summary>An ordinary rainy Tuesday in a neighborhood bookshop brings together three strangers waiting for the same late bus.</summary>
+    <chapters>
+      <chapter number="1">
+        <heading>Chapter 1: Rain on the Glass</heading>
+        <content>The bell above the wooden door chimed softly as Kabir shook out his umbrella. All the stools were taken except the small oak table by the display window, where a crossword puzzle and an unopened thermos sat quietly.</content>
+      </chapter>
+      <chapter number="2">
+        <heading>Chapter 2: Shared Umbrella</heading>
+        <content>By the time the 6:30 bus finally splashed down the avenue, the strangers had traded favorite book recommendations, solved the final clue on seventeen-down, and agreed to meet again on the first dry Sunday of the month.</content>
+      </chapter>
+    </chapters>
+  </story>
+</library>

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fiction Categories - Kahani Verse</title>
+    <meta
+      name="description"
+      content="Filter fiction stories by domain, search by title or author, and view the complete chapter directory table on Kahani Verse."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("kahaniverse_theme_v1");
+          if (t === "dark") document.documentElement.setAttribute("data-theme", "dark");
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-wordmark">Kahani Verse</a>
+
+        <button
+          type="button"
+          id="mobile-menu-toggle"
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+        >
+          Menu
+        </button>
+
+        <nav id="primary-nav" class="primary-nav" aria-label="Main Navigation">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="categories.html" class="nav-link active">Categories</a>
+          <a href="reader.html" class="nav-link">Read Story</a>
+          <a href="about.html" class="nav-link">About &amp; XML</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            id="theme-toggle-btn"
+            class="btn btn-secondary btn-sm"
+            aria-pressed="false"
+          >
+            Dark Mode
+          </button>
+          <a href="submit.html" class="btn btn-primary btn-sm">Submit Story</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-header">
+        <div class="container">
+          <h1 class="page-title">Fiction Domains &amp; Story Catalog</h1>
+          <p class="page-subtitle">
+            Filter stories by color-coded domain, search by keyword, or launch a surprise read.
+          </p>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="container">
+          <div class="toolbar-row">
+            <div class="filter-tabs" role="group" aria-label="Filter stories by domain">
+              <button type="button" class="filter-btn active" data-category="All">All</button>
+              <button type="button" class="filter-btn" data-category="Mystery">Mystery</button>
+              <button type="button" class="filter-btn" data-category="Sci-Fi">Sci-Fi</button>
+              <button type="button" class="filter-btn" data-category="Folklore">Folklore</button>
+              <button type="button" class="filter-btn" data-category="Fantasy">Fantasy</button>
+              <button type="button" class="filter-btn" data-category="Slice of Life">Slice of Life</button>
+            </div>
+
+            <div class="toolbar-right">
+              <div class="search-box">
+                <input
+                  type="search"
+                  id="story-search"
+                  class="search-input"
+                  placeholder="Search title, author, or domain..."
+                  aria-label="Search stories by title, author, or domain"
+                />
+              </div>
+              <button type="button" id="random-story-btn" class="btn btn-accent-teal btn-sm">
+                Surprise Me
+              </button>
+            </div>
+          </div>
+
+          <p id="catalog-result-count" class="section-desc" style="margin-bottom: 20px;">
+            Loading stories...
+          </p>
+
+          <div id="catalog-grid" class="card-grid">
+            <!-- Populated dynamically by js/app.js -->
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block section-block--tinted">
+        <div class="container">
+          <div class="section-heading-row">
+            <div>
+              <h2 class="section-title">Story &amp; Chapter Directory Table</h2>
+              <p class="section-desc">
+                Complete tabular overview of available stories, authors, domains, and chapter counts.
+              </p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Story Title</th>
+                  <th scope="col">Author</th>
+                  <th scope="col">Domain</th>
+                  <th scope="col">Chapters</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody id="catalog-table-body">
+                <!-- Populated dynamically by js/app.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>Kahani Verse · Web Technology Lab (34261107) · Satwik Gupta (BTTC26O1119)</span>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="categories.html">Categories</a>
+          <a href="reader.html">Read Story</a>
+          <a href="submit.html">Submit Story</a>
+          <a href="about.html">About &amp; XML</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

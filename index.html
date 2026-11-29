@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kahani Verse - Student Storytelling Platform</title>
+    <meta
+      name="description"
+      content="A warm, beginner-friendly HTML, CSS, and JavaScript storytelling platform featuring fiction categories, multi-chapter reading, dark mode, story submission with validation, and structured XML data."
+    />
+    <meta property="og:title" content="Kahani Verse - Student Storytelling Platform" />
+    <meta
+      property="og:description"
+      content="Explore fiction categories, read chaptered stories, and publish your own writing on Kahani Verse."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("kahaniverse_theme_v1");
+          if (t === "dark") document.documentElement.setAttribute("data-theme", "dark");
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-wordmark">Kahani Verse</a>
+
+        <button
+          type="button"
+          id="mobile-menu-toggle"
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+        >
+          Menu
+        </button>
+
+        <nav id="primary-nav" class="primary-nav" aria-label="Main Navigation">
+          <a href="index.html" class="nav-link active">Home</a>
+          <a href="categories.html" class="nav-link">Categories</a>
+          <a href="reader.html" class="nav-link">Read Story</a>
+          <a href="about.html" class="nav-link">About &amp; XML</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            id="theme-toggle-btn"
+            class="btn btn-secondary btn-sm"
+            aria-pressed="false"
+          >
+            Dark Mode
+          </button>
+          <a href="submit.html" class="btn btn-primary btn-sm">Submit Story</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-section">
+        <div class="container">
+          <div class="hero-split">
+            <div class="hero-copy">
+              <p class="kicker">Web Technology Lab (34261107) · B.Tech CSE · BTTC26O1119</p>
+              <h1 class="hero-title">Welcome to Kahani Verse, where stories unfold chapter by chapter.</h1>
+              <p class="hero-lead">
+                Settle into a quiet corner of student imagination. Browse five illustrated fiction
+                domains, customize your reading comfort in Light or Dark mode, or share your own
+                opening chapter with the community.
+              </p>
+              <div class="hero-cta-group">
+                <a href="reader.html" class="btn btn-primary">Start Reading</a>
+                <a href="categories.html" class="btn btn-secondary">Browse Domains</a>
+              </div>
+            </div>
+
+            <div class="hero-visual">
+              <div>
+                <p class="control-label" style="margin: 0 0 10px 0;">Interactive Domain Spotlight</p>
+                <div class="hero-mood-tabs" role="group" aria-label="Preview story by fiction domain">
+                  <button type="button" class="mood-btn active" data-mood="Mystery">Mystery</button>
+                  <button type="button" class="mood-btn" data-mood="Sci-Fi">Sci-Fi</button>
+                  <button type="button" class="mood-btn" data-mood="Folklore">Folklore</button>
+                  <button type="button" class="mood-btn" data-mood="Fantasy">Fantasy</button>
+                  <button type="button" class="mood-btn" data-mood="Slice of Life">Slice of Life</button>
+                </div>
+              </div>
+
+              <div class="hero-spotlight-box">
+                <div id="hero-spotlight-cover" class="hero-spotlight-cover"></div>
+                <div class="hero-spotlight-info">
+                  <div>
+                    <h2 id="hero-spotlight-title" class="hero-spotlight-title">
+                      The Clockmaker of Gwalior Fort
+                    </h2>
+                    <p id="hero-spotlight-meta" class="hero-spotlight-meta">
+                      Domain: Mystery · 3 Chapters · By Satwik Gupta
+                    </p>
+                  </div>
+                  <a id="hero-spotlight-link" href="reader.html?id=story-1" class="btn btn-accent-teal btn-sm">
+                    Open &rarr;
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="metrics-strip">
+            <div class="metric-item">
+              <span id="metric-total-stories" class="metric-value">5</span>
+              <span class="metric-label">Published Stories</span>
+            </div>
+            <div class="metric-item metric-item--teal">
+              <span id="metric-total-chapters" class="metric-value">12</span>
+              <span class="metric-label">Readable Chapters</span>
+            </div>
+            <div class="metric-item metric-item--amber">
+              <span id="metric-total-categories" class="metric-value">5</span>
+              <span class="metric-label">Fiction Domains</span>
+            </div>
+            <div class="metric-item metric-item--rose">
+              <span class="metric-value">5 Pages</span>
+              <span class="metric-label">Interconnected HTML5 Site</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block section-block--tinted">
+        <div class="container">
+          <div class="section-heading-row">
+            <div>
+              <h2 class="section-title">Featured Stories</h2>
+              <p class="section-desc">
+                Save your favorites or open any illustrated story directly in the chapter reader.
+              </p>
+            </div>
+            <a href="categories.html" class="text-link">View all stories &rarr;</a>
+          </div>
+
+          <div id="featured-stories-grid" class="card-grid">
+            <!-- Populated dynamically by js/app.js -->
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="container">
+          <div class="section-heading-row">
+            <div>
+              <h2 class="section-title">Explore Fiction Domains</h2>
+              <p class="section-desc">
+                Each fiction domain features custom artwork and its own harmonized color palette.
+                Select any domain below to filter stories.
+              </p>
+            </div>
+          </div>
+
+          <div class="genre-tile-grid">
+            <a href="categories.html?category=Mystery" class="genre-tile genre-tile--mystery">
+              <div class="domain-media-box domain-media-box--mystery">
+                <img
+                  src="/src/assets/images/domain_mystery_watch_1795943218554.jpg"
+                  alt="Mystery domain illustration showing an antique pocket watch and glowing lantern"
+                  class="domain-media-img"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="domain-media-scrim">
+                  <span class="domain-overlay-title">Mystery</span>
+                </div>
+              </div>
+              <div class="genre-tile-body">
+                <div>
+                  <h3 class="genre-tile-title">Mystery</h3>
+                  <p class="genre-tile-desc">Clue-driven tales in historic forts and archives.</p>
+                </div>
+                <span class="genre-tile-link">Explore Mystery &rarr;</span>
+              </div>
+            </a>
+
+            <a href="categories.html?category=Sci-Fi" class="genre-tile genre-tile--scifi">
+              <div class="domain-media-box domain-media-box--scifi">
+                <img
+                  src="/src/assets/images/domain_scifi_orbit_1795943218195.jpg"
+                  alt="Sci-Fi domain illustration showing a deep-space radio relay orbiting a crescent moon"
+                  class="domain-media-img"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="domain-media-scrim">
+                  <span class="domain-overlay-title">Sci-Fi</span>
+                </div>
+              </div>
+              <div class="genre-tile-body">
+                <div>
+                  <h3 class="genre-tile-title">Sci-Fi</h3>
+                  <p class="genre-tile-desc">Orbital signals, probes, and quiet space beacons.</p>
+                </div>
+                <span class="genre-tile-link">Explore Sci-Fi &rarr;</span>
+              </div>
+            </a>
+
+            <a href="categories.html?category=Folklore" class="genre-tile genre-tile--folklore">
+              <div class="domain-media-box domain-media-box--folklore">
+                <img
+                  src="/src/assets/images/domain_folklore_lanterns_1795943218591.jpg"
+                  alt="Folklore domain illustration showing glowing silk lanterns floating on a moonlit river"
+                  class="domain-media-img"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="domain-media-scrim">
+                  <span class="domain-overlay-title">Folklore</span>
+                </div>
+              </div>
+              <div class="genre-tile-body">
+                <div>
+                  <h3 class="genre-tile-title">Folklore</h3>
+                  <p class="genre-tile-desc">Artisans, river festivals, and woven traditions.</p>
+                </div>
+                <span class="genre-tile-link">Explore Folklore &rarr;</span>
+              </div>
+            </a>
+
+            <a href="categories.html?category=Fantasy" class="genre-tile genre-tile--fantasy">
+              <div class="domain-media-box domain-media-box--fantasy">
+                <img
+                  src="/src/assets/images/domain_fantasy_forest_1795943219442.jpg"
+                  alt="Fantasy domain illustration showing a glowing map and brass compass over pine mountains"
+                  class="domain-media-img"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="domain-media-scrim">
+                  <span class="domain-overlay-title">Fantasy</span>
+                </div>
+              </div>
+              <div class="genre-tile-body">
+                <div>
+                  <h3 class="genre-tile-title">Fantasy</h3>
+                  <p class="genre-tile-desc">Shifting ink maps and enchanted pine ridges.</p>
+                </div>
+                <span class="genre-tile-link">Explore Fantasy &rarr;</span>
+              </div>
+            </a>
+
+            <a href="categories.html?category=Slice%20of%20Life" class="genre-tile genre-tile--slice">
+              <div class="domain-media-box domain-media-box--slice">
+                <img
+                  src="/src/assets/images/domain_slice_bookshop_1795943219216.jpg"
+                  alt="Slice of Life domain illustration showing a cozy wooden corner table beside a rainy bookshop window"
+                  class="domain-media-img"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="domain-media-scrim">
+                  <span class="domain-overlay-title">Slice of Life</span>
+                </div>
+              </div>
+              <div class="genre-tile-body">
+                <div>
+                  <h3 class="genre-tile-title">Slice of Life</h3>
+                  <p class="genre-tile-desc">Warm rainy evenings and neighborhood bookshops.</p>
+                </div>
+                <span class="genre-tile-link">Explore Slice of Life &rarr;</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="info-panel">
+            <h3>Welcome Guide: Getting Started on Kahani Verse</h3>
+            <ol class="styled-list">
+              <li>Switch between <strong>Light Mode</strong> and <strong>Dark Mode</strong> anytime from the top bar.</li>
+              <li>Use the <strong>Interactive Domain Spotlight</strong> above to preview each domain's artwork and featured story.</li>
+              <li>Open <strong>Read Story</strong> to switch chapters, track reading progress, customize reading paper themes, and react to chapters.</li>
+              <li>Visit <strong>Submit Story</strong> to watch a live domain card preview while publishing your own opening chapter.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>Kahani Verse · Web Technology Lab (34261107) · Satwik Gupta (BTTC26O1119)</span>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="categories.html">Categories</a>
+          <a href="reader.html">Read Story</a>
+          <a href="submit.html">Submit Story</a>
+          <a href="about.html">About &amp; XML</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

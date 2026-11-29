@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Submit a Story - Kahani Verse</title>
+    <meta
+      name="description"
+      content="Write and submit a new fiction story on Kahani Verse with JavaScript form validation, live cover preview, and instant browser publishing."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("kahaniverse_theme_v1");
+          if (t === "dark") document.documentElement.setAttribute("data-theme", "dark");
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-wordmark">Kahani Verse</a>
+
+        <button
+          type="button"
+          id="mobile-menu-toggle"
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+        >
+          Menu
+        </button>
+
+        <nav id="primary-nav" class="primary-nav" aria-label="Main Navigation">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="categories.html" class="nav-link">Categories</a>
+          <a href="reader.html" class="nav-link">Read Story</a>
+          <a href="about.html" class="nav-link">About &amp; XML</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            id="theme-toggle-btn"
+            class="btn btn-secondary btn-sm"
+            aria-pressed="false"
+          >
+            Dark Mode
+          </button>
+          <a href="submit.html" class="btn btn-primary btn-sm">Submit Story</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-header">
+        <div class="container">
+          <h1 class="page-title">Submit Your Story</h1>
+          <p class="page-subtitle">
+            Watch your domain story card update live as you write, with full JavaScript validation
+            before publishing to Kahani Verse.
+          </p>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="container">
+          <div class="form-layout">
+            <div class="form-card">
+              <div id="submit-status-box" class="status-banner" hidden></div>
+
+              <form id="story-submit-form" novalidate>
+                <div class="form-grid">
+                  <div class="form-field form-field--full">
+                    <label for="story-title" class="form-label">Story Title</label>
+                    <input
+                      type="text"
+                      id="story-title"
+                      name="title"
+                      class="form-input"
+                      placeholder="e.g., The Midnight Library Key"
+                    />
+                    <span id="error-story-title" class="error-text" role="alert"></span>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="author-name" class="form-label">Author Name</label>
+                    <input
+                      type="text"
+                      id="author-name"
+                      name="author"
+                      class="form-input"
+                      placeholder="e.g., Satwik Gupta"
+                    />
+                    <span id="error-author-name" class="error-text" role="alert"></span>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="author-email" class="form-label">Author Email</label>
+                    <input
+                      type="email"
+                      id="author-email"
+                      name="email"
+                      class="form-input"
+                      placeholder="name@example.com"
+                    />
+                    <span id="error-author-email" class="error-text" role="alert"></span>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="story-category" class="form-label">Fiction Domain</label>
+                    <select id="story-category" name="category" class="form-select">
+                      <option value="">Select a domain</option>
+                      <option value="Fantasy">Fantasy</option>
+                      <option value="Mystery">Mystery</option>
+                      <option value="Sci-Fi">Sci-Fi</option>
+                      <option value="Folklore">Folklore</option>
+                      <option value="Slice of Life">Slice of Life</option>
+                    </select>
+                    <span id="error-story-category" class="error-text" role="alert"></span>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="chapter-heading" class="form-label">Chapter 1 Heading</label>
+                    <input
+                      type="text"
+                      id="chapter-heading"
+                      name="chapterHeading"
+                      class="form-input"
+                      placeholder="Chapter 1: A Quiet Beginning"
+                    />
+                    <span id="error-chapter-heading" class="error-text" role="alert"></span>
+                  </div>
+
+                  <div class="form-field form-field--full">
+                    <label for="story-summary" class="form-label">Short Summary</label>
+                    <input
+                      type="text"
+                      id="story-summary"
+                      name="summary"
+                      class="form-input"
+                      placeholder="One or two sentences describing the premise (min 15 characters)"
+                    />
+                    <span id="error-story-summary" class="error-text" role="alert"></span>
+                  </div>
+
+                  <div class="form-field form-field--full">
+                    <div class="helper-row">
+                      <label for="chapter-content" class="form-label">Chapter 1 Content</label>
+                      <span id="content-char-count" class="char-count">0 characters</span>
+                    </div>
+                    <textarea
+                      id="chapter-content"
+                      name="content"
+                      rows="7"
+                      class="form-textarea"
+                      placeholder="Write your opening chapter here (minimum 40 characters)..."
+                    ></textarea>
+                    <span id="error-chapter-content" class="error-text" role="alert"></span>
+                  </div>
+                </div>
+
+                <div class="hero-cta-group">
+                  <button type="submit" class="btn btn-primary">Publish Story</button>
+                  <button type="reset" class="btn btn-secondary">Clear Form</button>
+                </div>
+              </form>
+            </div>
+
+            <aside class="form-aside">
+              <h2 class="sidebar-heading">Live Card Preview</h2>
+              <article class="story-card" style="margin-bottom: 24px;">
+                <div id="live-preview-cover" class="story-cover-wrap"></div>
+                <div class="story-card-body">
+                  <p id="live-preview-domain" class="story-domain-heading genre-label-fantasy">
+                    Domain: Fantasy
+                  </p>
+                  <div id="live-preview-meta" class="story-meta-line">1 Chapter · Live Preview</div>
+                  <h3 id="live-preview-title" class="story-card-title">Your Story Title</h3>
+                  <p id="live-preview-summary" class="story-card-summary">
+                    As you type your summary, this live story card updates automatically.
+                  </p>
+                  <div class="story-card-footer">
+                    <span id="live-preview-author" class="story-author">By Author Name</span>
+                  </div>
+                </div>
+              </article>
+
+              <h2 class="sidebar-heading">Submission Guidelines</h2>
+              <ol class="styled-list">
+                <li>Story title must contain at least 3 characters.</li>
+                <li>Provide a valid author name and email format.</li>
+                <li>Choose one of the five supported fiction domains.</li>
+                <li>Write a summary of at least 15 characters.</li>
+                <li>Opening chapter content must be at least 40 characters.</li>
+              </ol>
+
+              <hr class="reader-divider" style="margin: 24px 0;" />
+
+              <h2 class="sidebar-heading">Your Published Stories</h2>
+              <div id="user-stories-list">
+                <!-- Populated dynamically by js/app.js -->
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>Kahani Verse · Web Technology Lab (34261107) · Satwik Gupta (BTTC26O1119)</span>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="categories.html">Categories</a>
+          <a href="reader.html">Read Story</a>
+          <a href="submit.html">Submit Story</a>
+          <a href="about.html">About &amp; XML</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
